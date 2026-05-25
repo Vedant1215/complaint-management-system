@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login - Complaint System</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="login-shell">
+    <div class="glass-panel login-card">
+      <div class="brand-block">
+        <h1>Admin Portal</h1>
+        <p>Login to manage complaints and monitor progress.</p>
+      </div>
+      <form id="login-form">
+        <label>
+          Email Address
+          <input type="email" id="adminEmail" placeholder="admin@college.com" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="adminPassword" placeholder="Enter password" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-wide">Login</button>
+        <p id="login-message" class="form-message"></p>
+      </form>
+    </div>
+  </div>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value.trim();
+      const message = document.getElementById('login-message');
+      message.textContent = '';
+
+      const response = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+
+      const result = await response.json();
+      if (response.ok) {
+        localStorage.setItem('adminToken', result.token);
+        window.location.href = '/admin/dashboard';
+      } else {
+        message.textContent = result.message || 'Login failed.';
+      }
+    });
+  </script>
+</body>
+</html>

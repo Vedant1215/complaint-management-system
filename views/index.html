@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaint Management System</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero-card">
+      <div>
+        <p class="eyebrow">Complaint Management</p>
+        <h1>Raise complaints, track progress, and stay informed.</h1>
+        <p class="hero-text">Submit issues quickly and follow status updates with a clean portal designed for students and college staff.</p>
+        <a href="#submit-section" class="btn btn-primary">Submit Complaint</a>
+        <a href="#track-section" class="btn btn-secondary">Track Complaint</a>
+      </div>
+      <div class="hero-visual">
+        <div class="card highlight-card">
+          <p class="card-label">Fast submission</p>
+          <strong>Form with live validation</strong>
+        </div>
+        <div class="card metric-card">
+          <p>Total complaints handled</p>
+          <h2 id="live-count">0</h2>
+        </div>
+      </div>
+    </header>
+
+    <section id="submit-section" class="form-section">
+      <div class="section-heading">
+        <p class="eyebrow">User Portal</p>
+        <h2>Submit a complaint</h2>
+      </div>
+      <form id="complaint-form" class="glass-panel">
+        <div class="form-grid">
+          <label>
+            Full Name
+            <input type="text" id="fullName" placeholder="Enter your name" required />
+          </label>
+          <label>
+            Email Address
+            <input type="email" id="email" placeholder="name@example.com" required />
+          </label>
+          <label>
+            Category
+            <select id="category" required>
+              <option value="">Choose category</option>
+              <option>Infrastructure</option>
+              <option>Academics</option>
+              <option>Hostel</option>
+              <option>Internet</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>
+            Priority
+            <select id="priority" required>
+              <option value="">Choose priority</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+          </label>
+          <label class="full-width">
+            Complaint Title
+            <input type="text" id="title" placeholder="Short title" required />
+          </label>
+          <label class="full-width">
+            Description
+            <textarea id="description" rows="5" placeholder="Describe the issue in detail" required></textarea>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-wide">Submit Complaint</button>
+        <p id="submit-message" class="form-message"></p>
+      </form>
+    </section>
+
+    <section id="track-section" class="track-section">
+      <div class="section-heading">
+        <p class="eyebrow">Track Status</p>
+        <h2>Check your complaint status</h2>
+      </div>
+      <div class="glass-panel track-panel">
+        <label>
+          Complaint ID
+          <input type="text" id="trackId" placeholder="Enter complaint ID" />
+        </label>
+        <button id="track-button" class="btn btn-secondary">Track</button>
+        <div id="track-result" class="track-result"></div>
+      </div>
+    </section>
+
+    <section class="info-section">
+      <div class="glass-panel info-grid">
+        <div>
+          <h3>Fast resolution</h3>
+          <p>Our administrative team receives complaints immediately and can update progress through the dashboard.</p>
+        </div>
+        <div>
+          <h3>Clear communication</h3>
+          <p>Every complaint is timestamped with a unique ID to make follow-up easy and reliable.</p>
+        </div>
+        <div>
+          <h3>Mobile-first</h3>
+          <p>The UI adapts smoothly on phones and desktops so students can submit complaints anywhere.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
